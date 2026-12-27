@@ -11,4 +11,7 @@
     <Compile Update="AnaForm.cs"><SubType>Form</SubType></Compile>
     <Compile Update="AnaForm.Designer.cs"><DependentUpon>AnaForm.cs</DependentUpon></Compile>
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Market SKT class\Market SKT class.csproj" />
+  </ItemGroup>
 </Project>

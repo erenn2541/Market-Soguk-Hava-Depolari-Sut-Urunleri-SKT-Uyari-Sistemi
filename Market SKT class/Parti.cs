@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace MarketSKT
+namespace MarketSKT.Siniflar
 {
     public class Parti
     {

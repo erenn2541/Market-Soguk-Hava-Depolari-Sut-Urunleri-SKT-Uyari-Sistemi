@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace MarketSKT
+namespace MarketSKT.Siniflar
 {
     public class Depo
     {
