@@ -9,19 +9,13 @@ namespace SutDeposu
         private int kurtarilan = 0;
         private int sevkEdilen = 0;
 
-        public bool KayitVar(string no)
+        public bool Ekle(Parti yeni)
         {
             foreach (Parti p in partiler)
-                if (p.No == no) return true;
-            return false;
-        }
+                if (p.No == yeni.No) return false;
 
-        public void Ekle(Parti yeni)
-        {
+            // Tarihler eşitse ilk gelen parti önde kalır.
             partiler.Add(yeni);
-
-            // Yeni partiyi doğru yere kadar sola kaydır.
-            // Tarihler eşitse önce gelen parti önde kalır.
             int i = partiler.Count - 1;
             while (i > 0 && partiler[i - 1].Skt > yeni.Skt)
             {
@@ -29,56 +23,54 @@ namespace SutDeposu
                 i--;
             }
             partiler[i] = yeni;
-            Console.WriteLine("Kaydedildi. " + yeni.Durum());
+            return true;
         }
 
-        public void Listele()
+        public string Listele()
         {
-            if (partiler.Count == 0) Console.WriteLine("Depo boş.");
+            if (partiler.Count == 0) return "Henüz kayıt yok. Mal Kabul menüsünden parti ekleyin.";
+            string liste = "";
             foreach (Parti p in partiler)
             {
-                Console.WriteLine(p.No + " | " + p.Urun + " | " + p.Adet
-                    + " adet | " + p.Skt.ToShortDateString() + " | " + p.Durum());
+                liste += p.No.PadRight(13) + p.Urun.PadRight(21)
+                    + p.Adet.ToString().PadLeft(6) + "    "
+                    + p.Skt.ToString("dd.MM.yyyy") + "    " + p.Durum() + "\r\n\r\n";
             }
+            return liste;
         }
 
-        public void SevkEt()
+        public Parti Siradaki()
         {
-            Listele();
             foreach (Parti p in partiler)
-            {
-                int gun = p.KalanGun();
-                if (gun >= 0)
-                {
-                    Console.Write("Reyona sevk onayı: " + p.No + " (e/h)? ");
-                    string cevap = Console.ReadLine();
-                    if (cevap == "e" || cevap == "E")
-                    {
-                        sevkEdilen += p.Adet;
-                        if (gun <= 3) kurtarilan += p.Adet;
-                        partiler.Remove(p);
-                        Console.WriteLine(p.Adet + " adet stoktan düşüldü.");
-                    }
-                    else Console.WriteLine("Sevk iptal edildi.");
-                    return;
-                }
-            }
-            Console.WriteLine("Sevke uygun parti yok.");
+                if (p.KalanGun() >= 0) return p;
+            return null;
         }
 
-        public void Rapor()
+        public bool SevkEt(Parti p)
+        {
+            if (p == null || p != Siradaki()) return false;
+            sevkEdilen += p.Adet;
+            if (p.KalanGun() <= 3) kurtarilan += p.Adet;
+            partiler.Remove(p);
+            return true;
+        }
+
+        public string Rapor()
         {
             int stok = 0;
             int gecmis = 0;
+            int kritik = 0;
             foreach (Parti p in partiler)
             {
                 stok += p.Adet;
                 if (p.KalanGun() < 0) gecmis += p.Adet;
+                else if (p.KalanGun() <= 3) kritik += p.Adet;
             }
-            Console.WriteLine("Depoda kalan: " + stok + " adet");
-            Console.WriteLine("Stok içinde süresi geçen: " + gecmis + " adet");
-            Console.WriteLine("Reyona sevk edilen: " + sevkEdilen + " adet");
-            Console.WriteLine("Kurtarılan (kritik sevk): " + kurtarilan + " adet");
+            return "Depoda kalan: " + stok + " adet\r\n\r\n"
+                + "Stokta kritik: " + kritik + " adet\r\n"
+                + "Stokta süresi geçen: " + gecmis + " adet\r\n\r\n"
+                + "Reyona sevk edilen: " + sevkEdilen + " adet\r\n"
+                + "Kurtarılan: " + kurtarilan + " adet";
         }
     }
 }

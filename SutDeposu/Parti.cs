@@ -17,9 +17,9 @@ namespace SutDeposu
         public string Durum()
         {
             int gun = KalanGun();
-            if (gun < 0) return "SÜRESİ GEÇTİ - Sevk yasak";
-            if (gun == 0) return "KRİTİK - Bugün son gün";
-            if (gun <= 3) return "KRİTİK - " + gun + " gün kaldı";
+            if (gun < 0) return "Süresi geçti / Sevk yok";
+            if (gun == 0) return "Kritik / Bugün son gün";
+            if (gun <= 3) return "Kritik / " + gun + " gün kaldı";
             return "Normal - " + gun + " gün kaldı";
         }
     }

@@ -1,6 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>SutDeposu</RootNamespace>
+    <AssemblyName>Market Soğuk Hava Depoları Süt Ürünleri SKT Uyarı Sistemi</AssemblyName>
+    <Product>Market Soğuk Hava Depoları Süt Ürünleri SKT Uyarı Sistemi</Product>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Update="AnaForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="AnaForm.Designer.cs"><DependentUpon>AnaForm.cs</DependentUpon></Compile>
+  </ItemGroup>
 </Project>
