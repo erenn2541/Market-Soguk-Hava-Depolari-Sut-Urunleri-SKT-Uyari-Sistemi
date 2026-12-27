@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace SutDeposu
+namespace MarketSKT
 {
     public class Depo
     {

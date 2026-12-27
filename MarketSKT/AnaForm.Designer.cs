@@ -1,4 +1,4 @@
-﻿namespace SutDeposu
+﻿namespace MarketSKT
 {
     partial class AnaForm
     {

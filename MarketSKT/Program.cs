@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 
-namespace SutDeposu
+namespace MarketSKT
 {
     class Program
     {

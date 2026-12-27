@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace SutDeposu
+namespace MarketSKT
 {
     public class Parti
     {

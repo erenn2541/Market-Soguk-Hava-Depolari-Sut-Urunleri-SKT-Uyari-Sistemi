@@ -3,7 +3,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
-    <RootNamespace>SutDeposu</RootNamespace>
+    <RootNamespace>MarketSKT</RootNamespace>
     <AssemblyName>Market Soğuk Hava Depoları Süt Ürünleri SKT Uyarı Sistemi</AssemblyName>
     <Product>Market Soğuk Hava Depoları Süt Ürünleri SKT Uyarı Sistemi</Product>
   </PropertyGroup>

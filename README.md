@@ -1,6 +1,8 @@
 ﻿# Market Soğuk Hava Depoları Süt Ürünleri SKT Uyarı Sistemi
 
-C# Windows Forms ders projesi. Visual Studio 2026'da **SutDeposu.sln** dosyasını açıp Ctrl+F5'e basın. .NET 10 ve .NET masaüstü geliştirme bileşeni gerekir.
+C# Windows Forms ders projesi. Visual Studio 2026'da **Market Soğuk Hava Depoları Süt Ürünleri SKT Uyarı Sistemi.sln** dosyasını açıp Ctrl+F5'e basın. .NET 10 ve .NET masaüstü geliştirme bileşeni gerekir.
+
+[GitHub deposu](https://github.com/erenn2541/Market-Soguk-Hava-Depolari-Sut-Urunleri-SKT-Uyari-Sistemi)
 
 ![Stok ve uyarılar](Stok.png)
 

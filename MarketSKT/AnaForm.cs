@@ -2,7 +2,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace SutDeposu
+namespace MarketSKT
 {
     public partial class AnaForm : Form
     {
